@@ -48,8 +48,9 @@ def atomic_write(path, content):
 def valid_record(record):
     return (
         isinstance(record, dict)
-        and COLOURS <= record.keys() <= COLOURS | {"youtube"}
+        and COLOURS <= record.keys() <= COLOURS | {"youtube", "shareWithPair"}
         and all(type(record[colour]) is int and 0 <= record[colour] <= 5 for colour in COLOURS)
+        and ("shareWithPair" not in record or (record["shareWithPair"] is True and "youtube" in record))
         and ("youtube" not in record or (
             isinstance(record["youtube"], str) and re.fullmatch(r"[A-Za-z0-9_-]{11}", record["youtube"])
         ))
@@ -190,7 +191,16 @@ class Handler(SimpleHTTPRequestHandler):
                 # Empty entries also override any scores originally defined in league-data.js.
                 data[key] = {str(day): None for day in range(1, 13)}
             else:
-                data.setdefault(key, {})[str(day)] = record
+                season_recordings = data.setdefault(key, {})
+                partner = day - 1 if day % 2 == 0 else day + 1
+                other = season_recordings.get(str(partner)) or {}
+                if "youtube" in record and other.get("shareWithPair"):
+                    self.json_response(409, {"error": f"Edit the shared video on Matchday {partner}."})
+                    return
+                if record.get("shareWithPair") and other.get("youtube") not in (None, record["youtube"]):
+                    self.json_response(409, {"error": f"Matchday {partner} has a different video. Clear that link before pairing."})
+                    return
+                season_recordings[str(day)] = record
             atomic_write(STORE, (PREFIX + json.dumps(data, indent=4) + ";\n").encode("utf-8"))
         except (OSError, ValueError):
             if uploaded is not None:

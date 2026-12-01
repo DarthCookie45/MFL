@@ -109,12 +109,8 @@ function dayCard(day) {
     return `<article class="panel day-card" id="matchday-${day.number}">
         <div class="card-heading"><h2>Matchday ${day.number}</h2><span class="status ${day.played ? "played" : ""}">${day.played ? "Full time" : "Upcoming"}</span></div>
         <div class="sides"><span>Home</span><span>Away</span></div>
-        ${matchRows(day)}${recordingLink(day.video, `Season ${current.number} · Matchday ${day.number}`, "Watch the recording")}
+        ${matchRows(day)}${recordingLink(day.video, `Season ${current.number} · ${matchdayVideoLabel(day.videoMatchdays)}`, "Watch the recording")}
     </article>`;
-}
-
-function validVideo(id) {
-    return typeof id === "string" && /^[\w-]{11}$/.test(id);
 }
 
 function recordingLink(id, label, content = "Watch recording", className = "record-video") {
@@ -147,7 +143,7 @@ function channelLink(url, host, label, { asButton = true, icon = "" } = {}) {
 }
 
 const latest = completedDays.at(-1);
-const videos = reports.flatMap(report => report.days.filter(day => validVideo(day.video))
+const videos = reports.flatMap(report => report.days.filter(day => validVideo(day.video) && day.number === day.videoMatchdays[0])
     .map(day => ({ ...day, season: report.number }))).reverse();
 
 document.querySelectorAll("[data-season]").forEach(element => {
@@ -336,11 +332,11 @@ if (footerSocials) {
 }
 if (videos.length) {
     const featured = videos[0];
-    render("hero-media", player(featured.video, `Season ${featured.season}, Matchday ${featured.number}`));
+    render("hero-media", player(featured.video, `Season ${featured.season}, ${matchdayVideoLabel(featured.videoMatchdays)}`));
     render("video-list", videos.map(day => recordingLink(
         day.video,
-        `Season ${day.season} · Matchday ${day.number}`,
-        `<div><p class="kicker">Season ${day.season}</p><h3>Matchday ${day.number}</h3></div>
+        `Season ${day.season} · ${matchdayVideoLabel(day.videoMatchdays)}`,
+        `<div><p class="kicker">Season ${day.season}</p><h3>${matchdayVideoLabel(day.videoMatchdays)}</h3></div>
          <span class="video-card-play">Play</span>`,
         "panel video-card",
     )).join(""));

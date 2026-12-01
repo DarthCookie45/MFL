@@ -23,7 +23,9 @@
         <form class="panel admin-form" id="recording-form">
             <label>Matchday <select name="matchday" required></select></label>
             <fieldset><legend>Final Barrier Ball scores</legend><div class="admin-scores" id="admin-scores"></div></fieldset>
-            <label>YouTube link <input name="youtube" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
+            <label>YouTube link <input name="youtube" type="url" placeholder="https://youtu.be/…" autocomplete="off" aria-describedby="video-coverage"></label>
+            <label class="rollover-confirm"><input name="shareWithPair" type="checkbox"><span id="video-pair-label">Share with the paired matchday</span></label>
+            <p id="video-coverage" class="field-help" aria-live="polite"></p>
             <div class="actions">
                 <button class="button" type="submit">Save recording</button>
                 <button class="button secondary" id="reset-matchdays" type="button" disabled>Reset all matchdays</button>

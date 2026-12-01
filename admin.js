@@ -3,6 +3,9 @@ const recordings = recordingsFor(season);
 const form = document.getElementById("recording-form");
 const matchday = form.elements.matchday;
 const youtube = form.elements.youtube;
+const shareWithPair = form.elements.shareWithPair;
+const pairLabel = document.getElementById("video-pair-label");
+const videoCoverage = document.getElementById("video-coverage");
 const status = document.getElementById("save-status");
 const save = form.querySelector("button[type=submit]");
 const resetMatchdays = document.getElementById("reset-matchdays");
@@ -21,9 +24,22 @@ function loadDays(selected) {
 }
 
 function loadRecording() {
-    const recording = recordings[matchday.value];
+    const day = Number(matchday.value);
+    const partner = pairedMatchday(day);
+    const recording = recordings[day];
+    const replay = matchdayVideo(recordings, day);
+    const sharedFromPartner = Boolean(replay && replay.owner !== day);
     for (const colour of colours) form.elements[colour].value = recording?.[colour] ?? "";
-    youtube.value = recording?.youtube ? `https://www.youtube.com/watch?v=${recording.youtube}` : "";
+    youtube.setCustomValidity("");
+    youtube.value = replay ? `https://www.youtube.com/watch?v=${replay.id}` : "";
+    youtube.disabled = sharedFromPartner;
+    shareWithPair.checked = replay?.matchdays.length === 2;
+    shareWithPair.disabled = sharedFromPartner;
+    const pair = [Math.min(day, partner), Math.max(day, partner)];
+    pairLabel.textContent = `This video covers ${matchdayVideoLabel(pair)}`;
+    videoCoverage.textContent = sharedFromPartner
+        ? `This link is shared from Matchday ${replay.owner}. Edit it there.`
+        : "Tick the box if one upload covers both matchdays. Save the scores on each day as usual.";
 }
 
 function videoId(value) {
@@ -54,7 +70,7 @@ form.addEventListener("submit", async event => {
     event.preventDefault();
     const day = Number(matchday.value);
     const record = Object.fromEntries(colours.map(colour => [colour, form.elements[colour].valueAsNumber]));
-    if (youtube.value.trim()) {
+    if (!youtube.disabled && youtube.value.trim()) {
         const id = videoId(youtube.value.trim());
         if (!id) {
             youtube.setCustomValidity("Enter a YouTube link for a single video.");
@@ -62,6 +78,7 @@ form.addEventListener("submit", async event => {
             return;
         }
         record.youtube = id;
+        if (shareWithPair.checked) record.shareWithPair = true;
     }
     save.disabled = true;
     resetMatchdays.disabled = true;

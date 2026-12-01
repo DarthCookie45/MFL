@@ -7,6 +7,30 @@ const firstLeg = [
     [["red", "green"], ["blue", "yellow"]],
 ];
 
+function pairedMatchday(day) {
+    return day % 2 === 0 ? day - 1 : day + 1;
+}
+
+function validVideo(id) {
+    return typeof id === "string" && /^[\w-]{11}$/.test(id);
+}
+
+function matchdayVideo(recordings, day) {
+    const partner = pairedMatchday(day);
+    const own = recordings[day];
+    const owner = [day, partner].find(number =>
+        recordings[number]?.shareWithPair === true && validVideo(recordings[number].youtube));
+    if (owner !== undefined) {
+        return { id: recordings[owner].youtube, owner, matchdays: [Math.min(day, partner), Math.max(day, partner)] };
+    }
+    if (validVideo(own?.youtube)) return { id: own.youtube, owner: day, matchdays: [day] };
+    return null;
+}
+
+function matchdayVideoLabel(matchdays) {
+    return matchdays.length === 2 ? `Matchdays ${matchdays.join(" & ")}` : `Matchday ${matchdays[0]}`;
+}
+
 function seasonReport(season) {
     const teams = Object.fromEntries(Object.entries(season.lineup).map(([colour, id]) => [
         colour, { ...clubs[id], id, gp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 },
@@ -53,7 +77,8 @@ function seasonReport(season) {
             const positions = Object.fromEntries(ranked.map(team => [
                 team.id, ranked.findIndex(other => compare(team, other) === 0) + 1,
             ]));
-            return { number, played, games, positions, video: recording?.youtube };
+            const replay = matchdayVideo(recordings, number);
+            return { number, played, games, positions, video: replay?.id, videoMatchdays: replay?.matchdays ?? [number] };
         });
 
     const standings = days.some(day => day.played)
