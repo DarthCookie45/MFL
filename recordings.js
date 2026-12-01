@@ -1,8 +1,20 @@
 const savedRecordings = {
     "rollovers": {},
     "1": {
-        "1": null,
-        "2": null,
+        "1": {
+            "blue": 2,
+            "red": 0,
+            "green": 2,
+            "yellow": 1
+        },
+        "2": {
+            "blue": 5,
+            "red": 1,
+            "green": 0,
+            "yellow": 0,
+            "youtube": "-DR0BV0vG30",
+            "shareWithPair": true
+        },
         "3": null,
         "4": null,
         "5": null,
