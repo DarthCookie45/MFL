@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>League Table | Mime Football League</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="recordings.js" defer></script>
+    <script src="league-data.js" defer></script>
+    <script src="theme.js" defer></script>
+    <script src="league-report.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="index.html" aria-label="Mime Football League home"><span class="brand-mark" aria-hidden="true">MFL</span><span>Mime Football League</span></a>
+            <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="results.html">Results &amp; Fixtures</a><a href="table.html" aria-current="page">League Table</a><a href="teams.html">Teams</a><a href="history.html">History</a><a href="watch.html">Watch</a></nav>
+        </div>
+    </header>
+    <main id="main" class="shell"><div class="page-intro"><p class="kicker" data-season>Season 1</p><h1>League Table</h1><p>Clubs are ranked by points, then goal difference, then goals scored. Goals for and against come from the final fixture scores.</p></div>
+<section class="panel">
+    <p class="table-hint">Swipe the table to see all stats.</p>
+    <div id="full-table"></div>
+    <div class="table-legend"><span><i class="leader"></i> First place</span><span><i class="relegation"></i> Relegation position</span></div>
+    <p class="table-key"><strong>GP</strong> Games played · <strong>W</strong> Wins · <strong>D</strong> Draws · <strong>L</strong> Losses · <strong>GF</strong> Goals for · <strong>GA</strong> Goals against · <strong>GD</strong> Goal difference · <strong>Pts</strong> Points</p>
+</section>
+
+        <noscript><p>Enable JavaScript to view league data.</p></noscript>
+    </main>
+    <footer class="site-footer">
+        <div class="shell">
+            <strong>Mime Football League</strong>
+            <span>Fan project based on Pokémon Stadium 2</span>
+            <nav id="footer-socials" class="footer-socials" aria-label="Save &amp; Quit on social media" hidden></nav>
+        </div>
+    </footer>
+</body>
+</html>

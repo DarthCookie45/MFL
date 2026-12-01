@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Matchday Admin | Mime Football League</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="recordings.js" defer></script>
+    <script src="league-data.js" defer></script>
+    <script src="theme.js" defer></script>
+    <script src="league-report.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <header class="site-header"><div class="shell header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MFL</span>Mime Football League</a>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="results.html">Results &amp; Fixtures</a><a href="watch.html">Watch</a></nav>
+    </div></header>
+    <main class="shell">
+        <div class="page-intro"><p id="admin-season" class="kicker"></p><h1>Record a Matchday</h1>
+            <p>Enter the final score for each colour as shown when the Barrier Ball round ends. You can add its YouTube link now or come back after uploading.</p></div>
+        <form class="panel admin-form" id="recording-form">
+            <label>Matchday <select name="matchday" required></select></label>
+            <fieldset><legend>Final Barrier Ball scores</legend><div class="admin-scores" id="admin-scores"></div></fieldset>
+            <label>YouTube link <input name="youtube" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
+            <div class="actions">
+                <button class="button" type="submit">Save recording</button>
+                <button class="button secondary" id="reset-matchdays" type="button" disabled>Reset all matchdays</button>
+            </div>
+            <p id="save-status" role="status"></p>
+        </form>
+        <section class="panel season-rollover">
+            <h2>Finish the season</h2>
+            <p id="rollover-progress"></p>
+            <form class="admin-form" id="rollover-form" hidden>
+                <label>Champion <select name="champion" required></select></label>
+                <label>Relegated club <select name="relegated" required></select></label>
+                <p id="rollover-colour"></p>
+                <label>Replacement club name <input name="clubName" maxlength="60" required></label>
+                <label>Club description <textarea name="description" rows="3" maxlength="400" required></textarea></label>
+                <label>Replacement kit image <input type="file" name="kit" accept="image/png,image/jpeg,image/webp" aria-describedby="kit-help"></label>
+                <p id="kit-help" class="field-help">Optional. Choose a PNG, JPEG or WebP up to 12 MB.</p>
+                <img id="kit-preview" class="kit-preview" alt="Replacement club kit preview" hidden>
+                <label>Next season’s website theme
+                    <select name="theme" aria-describedby="theme-preview">
+                        <option value="classic">Classic pink and blue</option>
+                        <option value="ice">Ice blue and slate</option>
+                        <option value="violet">Lavender and indigo</option>
+                        <option value="mint">Mint and forest green</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </label>
+                <fieldset id="custom-colours" class="custom-colours" hidden>
+                    <legend>Custom colours</legend>
+                    <div class="colour-fields">
+                        <label>Page tint <input name="pageColour" type="color" value="#fff8fb"></label>
+                        <label>Primary <input name="primaryColour" type="color" value="#f8b7d2"></label>
+                        <label>Accent <input name="accentColour" type="color" value="#26388b"></label>
+                    </div>
+                    <p>The preview uses a light page tint and adjusts the accent for readable text.</p>
+                </fieldset>
+                <div id="theme-preview" class="theme-preview">
+                    <div class="preview-head">Mime Football League</div>
+                    <div class="preview-body"><strong>Matchday 1</strong><span>Upcoming</span></div>
+                </div>
+                <label class="rollover-confirm"><input type="checkbox" required> Confirm the final standings and start the next season</label>
+                <button class="button" type="submit">Finish season and start next</button>
+            </form>
+            <p id="rollover-status" role="status"></p>
+        </section>
+        <noscript><p>Enable JavaScript to use the score editor.</p></noscript>
+    </main>
+</body>
+</html>

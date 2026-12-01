@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mime Football League</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="recordings.js" defer></script>
+    <script src="league-data.js" defer></script>
+    <script src="theme.js" defer></script>
+    <script src="league-report.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="index.html" aria-label="Mime Football League home"><span class="brand-mark" aria-hidden="true">MFL</span><span>Mime Football League</span></a>
+            <nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="results.html">Results &amp; Fixtures</a><a href="table.html">League Table</a><a href="teams.html">Teams</a><a href="history.html">History</a><a href="watch.html">Watch</a></nav>
+        </div>
+    </header>
+    <main id="main" class="shell">
+<section class="hero">
+    <div class="hero-copy">
+        <p class="kicker"><span data-season>Season 1</span> · Pokémon Stadium 2</p>
+        <h1>Mime<br>Football<br>League<span>.</span></h1>
+        <p>Four CPU-controlled Mr. Mimes play Barrier Ball. Their scores become football results in a 12-matchday league.</p>
+        <div class="actions"><a class="button" href="watch.html">Watch the league</a><a class="button secondary" href="results.html">See the fixtures</a></div>
+    </div>
+    <div class="hero-media" id="hero-media">
+        <div class="pitch" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="media-caption"><strong>Barrier Ball</strong><span>First recording coming soon</span></div>
+    </div>
+</section>
+<section class="league-hub" aria-labelledby="hub-title">
+    <div class="card-heading"><h2 id="hub-title">The season so far</h2><span class="status" data-progress></span></div>
+    <div class="overview">
+        <article class="panel"><h3>League table</h3><div id="home-table"></div><a href="table.html">Full standings</a></article>
+        <article class="panel"><h3>Latest results</h3><div id="latest-results"></div><a id="latest-link" href="results.html">All results</a></article>
+        <article class="panel"><h3>Next fixtures</h3><div id="next-fixtures"></div><a id="next-link" href="results.html">Fixture schedule</a></article>
+    </div>
+</section>
+<section class="rules panel">
+    <h2>How the league works</h2>
+    <div class="rules-grid">
+        <article><h3>One recording, two fixtures</h3><p>All four colours play in the same round. The game ends when time runs out or a Mime reaches five. Scores can go up or down during play. A team that concedes loses one goal, down to a minimum of zero. Only the final scores count towards the two fixture results and league goal stats.</p></article>
+        <article><h3>Home and away</h3><p>Each club plays every other club four times, twice at home and twice away. A win earns three league points and a draw earns one.</p></article>
+        <article><h3>Title and relegation</h3><p>After 12 matchdays, first place wins the title. The fourth-placed club is relegated. A new club takes over its colour next season.</p></article>
+    </div>
+</section>
+
+        <noscript><p>Enable JavaScript to view league data.</p></noscript>
+    </main>
+    <footer class="site-footer">
+        <div class="shell">
+            <strong>Mime Football League</strong>
+            <span>Fan project based on Pokémon Stadium 2</span>
+            <nav id="footer-socials" class="footer-socials" aria-label="Save &amp; Quit on social media" hidden></nav>
+        </div>
+    </footer>
+</body>
+</html>
