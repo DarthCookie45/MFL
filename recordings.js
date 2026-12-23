@@ -43,8 +43,20 @@ const savedRecordings = {
             "youtube": "8As1aPvkHiU",
             "shareWithPair": true
         },
-        "7": null,
-        "8": null,
+        "7": {
+            "blue": 2,
+            "red": 2,
+            "green": 2,
+            "yellow": 1
+        },
+        "8": {
+            "blue": 0,
+            "red": 0,
+            "green": 4,
+            "yellow": 0,
+            "youtube": "qUQX6M2N3Bg",
+            "shareWithPair": true
+        },
         "9": null,
         "10": null,
         "11": null,
